@@ -7,23 +7,24 @@ import Carousel from './components/Carousel'
 export default function App() {
   return (
     <div style={{
+      minHeight: '100vh',
       height: '100vh',
       background: '#efefef',
-      padding: '12px',
+      padding: 'clamp(6px, 0.8vw, 12px)',
       boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
       overflow: 'hidden',
     }}>
-      {/* Black hero card: fills exactly the viewport minus the 24px padding (12px top + 12px bottom) */}
+      {/* Black hero card */}
       <div style={{
         background: '#000',
-        borderRadius: '24px',
+        borderRadius: 'clamp(14px, 1.5vw, 24px)',
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
-        marginBottom: '12px',
+        marginBottom: 'clamp(6px, 0.8vw, 12px)',
         minHeight: 0,
       }}>
         <Navbar />

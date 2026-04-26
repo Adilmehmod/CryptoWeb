@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 
-// Each client with their actual SVG logo paths approximated as inline SVG
 const clients = [
   {
     name: 'Aethir',
@@ -92,7 +91,8 @@ const clients = [
   },
 ]
 
-const doubled = [...clients, ...clients]
+// Triple the items - animate 1/3 of the width so the loop is seamless
+const tripled = [...clients, ...clients, ...clients]
 
 export default function Carousel() {
   return (
@@ -104,6 +104,25 @@ export default function Carousel() {
       alignItems: 'center',
       flexShrink: 0,
     }}>
+      <style>{`
+        @keyframes ticker {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-33.333%); }
+        }
+        .carousel-track {
+          display: flex;
+          gap: 10px;
+          width: max-content;
+          align-items: center;
+          padding-left: 10px;
+          animation: ticker 38s linear infinite;
+          will-change: transform;
+        }
+        .carousel-track:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
+
       {/* Edge fades */}
       <div style={{
         position: 'absolute', top: 0, left: 0, bottom: 0, width: '160px',
@@ -116,12 +135,8 @@ export default function Carousel() {
         zIndex: 4, pointerEvents: 'none',
       }} />
 
-      <motion.div
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{ duration: 38, ease: 'linear', repeat: Infinity }}
-        style={{ display: 'flex', gap: '10px', width: 'max-content', alignItems: 'center', paddingLeft: '10px' }}
-      >
-        {doubled.map((c, i) => (
+      <div className="carousel-track">
+        {tripled.map((c, i) => (
           <div key={i} style={{
             display: 'flex', alignItems: 'center', gap: '11px',
             background: 'rgba(30,30,30,0.85)',
@@ -145,7 +160,7 @@ export default function Carousel() {
             </span>
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   )
 }

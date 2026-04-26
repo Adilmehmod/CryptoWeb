@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 const TelegramIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
@@ -13,7 +14,7 @@ const CalIcon = () => (
 )
 
 const MenuIcon = () => (
-  <svg width="28" height="20" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+  <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
     <line x1="0" y1="1" x2="22" y2="1"/>
     <line x1="0" y1="8" x2="22" y2="8"/>
     <line x1="0" y1="15" x2="22" y2="15"/>
@@ -29,88 +30,114 @@ const pillBase = {
 
 export default function Navbar() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-      style={{ padding: '15px 15px 0 15px' }}
-    >
-      <nav style={{
-        display: 'flex',
-        alignItems: 'stretch',
-        gap: '10px',
-      }}>
-        {/* Logo pill — flex: 1 so it takes remaining space */}
-        <div style={{ ...pillBase, padding: '18px 26px', gap: '14px', flex: 1 }}>
-          <svg width="38" height="38" viewBox="0 0 26 26" fill="none">
-            <rect x="0" y="0" width="11" height="11" rx="2" fill="black"/>
-            <rect x="15" y="0" width="11" height="11" rx="2" fill="black"/>
-            <rect x="0" y="15" width="11" height="11" rx="2" fill="black"/>
-          </svg>
-          <span style={{
-            fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
-            fontWeight: 600,
-            fontSize: '20px',
-            color: '#000',
-            letterSpacing: '-0.03em',
-            whiteSpace: 'nowrap',
-          }}>
-            lunar strategy
-          </span>
-        </div>
+    <>
+      <style>{`
+        .navbar-inner {
+          display: flex;
+          align-items: stretch;
+          gap: 10px;
+        }
+        .nav-contact { display: flex; }
+        .nav-chat { display: flex; }
+        .nav-book { display: flex; }
+        .nav-menu-label { display: inline; }
 
-        {/* Contact pill */}
-        <div style={{ ...pillBase, flexDirection: 'column', justifyContent: 'center', padding: '13px 36px', gap: '3px', textAlign: 'center' }}>
-          <div style={{ fontSize: '14px', color: '#aaa', letterSpacing: '0.01em', whiteSpace: 'nowrap' }}>get in touch</div>
-          <div style={{ fontSize: '18px', color: '#111', fontWeight: 400, letterSpacing: '-0.025em', fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif', whiteSpace: 'nowrap' }}>info@lunarstrategy.com</div>
-        </div>
+        @media (max-width: 1100px) {
+          .nav-contact { display: none; }
+        }
+        @media (max-width: 860px) {
+          .nav-chat { display: none; }
+        }
+        @media (max-width: 680px) {
+          .nav-book { display: none; }
+          .nav-menu-label { display: none; }
+        }
+      `}</style>
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        style={{ padding: 'clamp(8px, 1vw, 15px) clamp(8px, 1vw, 15px) 0' }}
+      >
+        <nav className="navbar-inner">
+          {/* Logo pill */}
+          <div style={{ ...pillBase, padding: 'clamp(12px, 1.2vw, 18px) clamp(14px, 1.8vw, 26px)', gap: '12px', flex: 1, minWidth: 0 }}>
+            <svg width="clamp(28px, 2.5vw, 38px)" height="clamp(28px, 2.5vw, 38px)" viewBox="0 0 26 26" fill="none" style={{ flexShrink: 0, width: 'clamp(28px, 2.5vw, 38px)', height: 'clamp(28px, 2.5vw, 38px)' }}>
+              <rect x="0" y="0" width="11" height="11" rx="2" fill="black"/>
+              <rect x="15" y="0" width="11" height="11" rx="2" fill="black"/>
+              <rect x="0" y="15" width="11" height="11" rx="2" fill="black"/>
+            </svg>
+            <span style={{
+              fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
+              fontWeight: 600,
+              fontSize: 'clamp(15px, 1.4vw, 20px)',
+              color: '#000',
+              letterSpacing: '-0.03em',
+              whiteSpace: 'nowrap',
+            }}>
+              lunar strategy
+            </span>
+          </div>
 
-        {/* Live Chat pill */}
-        <NavPill bg="#2563eb" icon={<TelegramIcon />} label="Start Live Chat" />
+          {/* Contact pill — hidden below 1100px */}
+          <div className="nav-contact" style={{ ...pillBase, flexDirection: 'column', justifyContent: 'center', padding: 'clamp(10px, 1vw, 13px) clamp(18px, 2.5vw, 36px)', gap: '3px', textAlign: 'center' }}>
+            <div style={{ fontSize: 'clamp(11px, 0.9vw, 14px)', color: '#aaa', letterSpacing: '0.01em', whiteSpace: 'nowrap' }}>get in touch</div>
+            <div style={{ fontSize: 'clamp(13px, 1.2vw, 18px)', color: '#111', fontWeight: 400, letterSpacing: '-0.025em', fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif', whiteSpace: 'nowrap' }}>info@lunarstrategy.com</div>
+          </div>
 
-        {/* Book a Meeting pill */}
-        <NavPill bg="linear-gradient(135deg,#2563eb,#7c3aed)" icon={<CalIcon />} label="Book a Meeting" />
+          {/* Live Chat pill — hidden below 860px */}
+          <div className="nav-chat">
+            <NavPill bg="#2563eb" icon={<TelegramIcon />} label="Start Live Chat" />
+          </div>
 
-        {/* Menu pill */}
-        <motion.button
-          whileHover={{ background: '#f5f5f5' }}
-          whileTap={{ scale: 0.97 }}
-          style={{
-            ...pillBase,
-            gap: '15px',
-            padding: '18px 29px',
-            fontSize: '19px', fontWeight: 500, color: '#111',
-            cursor: 'pointer', whiteSpace: 'nowrap',
-            fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
-            letterSpacing: '-0.02em',
-            border: 'none',
-          }}
-        >
-          menu <MenuIcon />
-        </motion.button>
-      </nav>
-    </motion.div>
+          {/* Book a Meeting pill — hidden below 680px */}
+          <div className="nav-book">
+            <NavPill bg="linear-gradient(135deg,#2563eb,#7c3aed)" icon={<CalIcon />} label="Book a Meeting" />
+          </div>
+
+          {/* Menu pill — always visible, label hides on mobile */}
+          <motion.button
+            whileHover={{ background: '#f5f5f5' }}
+            whileTap={{ scale: 0.97 }}
+            style={{
+              ...pillBase,
+              gap: '12px',
+              padding: 'clamp(12px, 1.2vw, 18px) clamp(16px, 1.8vw, 29px)',
+              fontSize: 'clamp(15px, 1.3vw, 19px)', fontWeight: 500, color: '#111',
+              cursor: 'pointer', whiteSpace: 'nowrap',
+              fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
+              letterSpacing: '-0.02em',
+              border: 'none',
+              flexShrink: 0,
+            }}
+          >
+            <span className="nav-menu-label">menu</span> <MenuIcon />
+          </motion.button>
+        </nav>
+      </motion.div>
+    </>
   )
 }
 
 function NavPill({ bg, icon, label }) {
   return (
     <motion.button
-      whileHover={{ scale: 1.02, background: '#f7f7f7' }}
+      whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
       style={{
-        display: 'flex', alignItems: 'center', gap: '14px',
-        padding: '18px 29px', borderRadius: '12px',
+        display: 'flex', alignItems: 'center', gap: 'clamp(10px, 1vw, 14px)',
+        padding: 'clamp(12px, 1.2vw, 18px) clamp(16px, 1.8vw, 29px)', borderRadius: '12px',
         background: '#ffffff',
-        fontSize: '18px', fontWeight: 500, color: '#111',
+        fontSize: 'clamp(14px, 1.2vw, 18px)', fontWeight: 500, color: '#111',
         cursor: 'pointer', whiteSpace: 'nowrap',
         fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
         letterSpacing: '-0.025em',
         border: 'none',
+        flexShrink: 0,
       }}
     >
       <div style={{
-        width: '36px', height: '36px', borderRadius: '50%',
+        width: 'clamp(28px, 2.5vw, 36px)', height: 'clamp(28px, 2.5vw, 36px)', borderRadius: '50%',
         background: bg, display: 'flex',
         alignItems: 'center', justifyContent: 'center', flexShrink: 0,
       }}>

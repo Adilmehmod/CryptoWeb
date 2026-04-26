@@ -13,23 +13,23 @@ export default function Hero() {
     <div style={{
       position: 'relative',
       width: '100%',
-      minHeight: '90vh',
+      minHeight: '0',
+      flex: 1,
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      paddingTop: '100px',
+      paddingTop: 'clamp(48px, 6vh, 100px)',
       textAlign: 'center',
       overflow: 'hidden',
     }}>
       <FloatingTags />
 
-      {/* NO maxWidth constraint — text fills the full width like the reference */}
       <div style={{
         position: 'relative',
         zIndex: 6,
         width: '100%',
-        padding: '0 100px',
+        padding: '0 clamp(20px, 5vw, 100px)',
       }}>
         <motion.h1
           initial={{ opacity: 0, y: 32 }}
@@ -37,12 +37,12 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           style={{
             fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
-            fontSize: 'clamp(80px, 10.6vw, 162px)',
+            fontSize: 'clamp(40px, 10.6vw, 162px)',
             fontWeight: 500,
             lineHeight: '0.93',
             letterSpacing: '-0.04em',
             color: '#ffffff',
-            margin: '0 0 40px 0',
+            margin: '0 0 clamp(20px, 3vh, 40px) 0',
             textAlign: 'center',
           }}
         >
@@ -55,14 +55,14 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.4 }}
           style={{
             fontFamily: '"Neue Haas Unica", "Helvetica Neue", Arial, sans-serif',
-            fontSize: 'clamp(20px, 1.75vw, 27px)',
+            fontSize: 'clamp(14px, 1.75vw, 27px)',
             fontWeight: 400,
             lineHeight: '1.55',
             letterSpacing: '-0.02em',
             color: 'rgba(255,255,255,0.75)',
             textAlign: 'center',
-            maxWidth: '1000px',
-            margin: '0 auto 60px',
+            maxWidth: 'min(1000px, 85vw)',
+            margin: '0 auto clamp(28px, 4vh, 60px)',
           }}
         >
           Since 2019, we've worked together with 250+ ecosystems and projects in the Crypto space.
@@ -78,12 +78,12 @@ export default function Hero() {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '18px',
+            gap: 'clamp(10px, 1.2vw, 18px)',
             background: '#2B59FF',
             color: '#fff',
             borderRadius: '9999px',
-            padding: '23px 57px',
-            fontSize: 'clamp(19px, 1.4vw, 24px)',
+            padding: 'clamp(14px, 1.6vh, 23px) clamp(28px, 3.5vw, 57px)',
+            fontSize: 'clamp(14px, 1.4vw, 24px)',
             fontWeight: 600,
             border: 'none',
             cursor: 'pointer',
@@ -94,7 +94,7 @@ export default function Hero() {
           }}
         >
           <div style={{
-            width: '38px', height: '38px', borderRadius: '50%',
+            width: 'clamp(28px, 2.4vw, 38px)', height: 'clamp(28px, 2.4vw, 38px)', borderRadius: '50%',
             background: 'rgba(255,255,255,0.20)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
@@ -105,22 +105,18 @@ export default function Hero() {
         </motion.button>
       </div>
 
-      {/* Moon — large sphere, bottom-center, atmospheric fade into black */}
+      {/* Moon — large sphere, bottom-center */}
       <div style={{
         position: 'absolute',
         bottom: '-15%',
         left: '50%',
         transform: 'translateX(-50%)',
-        width: 'min(85vw, 860px)',
-        height: 'min(85vw, 860px)',
+        width: 'clamp(320px, 85vw, 860px)',
+        height: 'clamp(320px, 85vw, 860px)',
         zIndex: 2,
         pointerEvents: 'none',
-        WebkitMaskImage: [
-          'radial-gradient(ellipse 68% 60% at 50% 58%, black 25%, transparent 75%)',
-        ].join(','),
-        maskImage: [
-          'radial-gradient(ellipse 68% 60% at 50% 58%, black 25%, transparent 75%)',
-        ].join(','),
+        WebkitMaskImage: 'radial-gradient(ellipse 68% 60% at 50% 58%, black 25%, transparent 75%)',
+        maskImage: 'radial-gradient(ellipse 68% 60% at 50% 58%, black 25%, transparent 75%)',
       }}>
         <Moon />
       </div>
