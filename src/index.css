@@ -1,0 +1,33 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --color-outer-bg: #efefef;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-blue: #2563eb;
+  --radius-container: 31px;
+  --radius-nav: 21px;
+  --radius-btn: 18px;
+  --radius-tag: 999px;
+  --radius-card: 23px;
+}
+
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #efefef;
+  font-family: 'Inter', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+a { text-decoration: none; color: inherit; }
